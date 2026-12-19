@@ -1,0 +1,12 @@
+name: Publish to Eitaa
+on:
+  push:
+    paths: ['eitaa/queue.json']
+  workflow_dispatch:
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the taminteam.ir relay to post new items
+        run: |
+          curl -sS --max-time 280 --retry 2 "https://taminteam.ir/eitaa/run.php?sha=${GITHUB_SHA}" | tee out.json
